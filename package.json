@@ -9,9 +9,10 @@
     "format:check": "prettier --check \"src/**/*.js\""
   },
   "dependencies": {
-    "cors": "^2.8.5",
+    "@google/genai": "^2.21.0",
+    "cors": "^2.8.6",
     "dotenv": "^16.6.1",
-    "express": "^5.1.0",
+    "express": "^5.2.1",
     "express-rate-limit": "^8.2.1",
     "mongoose": "^8.18.0",
     "nodemailer": "^9.0.5"
