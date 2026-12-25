@@ -30,29 +30,25 @@ app.get("/api/health", (_request, response) =>
 app.use("/api/messages", messageRoutes);
 app.use("/api/chat", chatRoutes);
 
-// 3. Serve Production React Build Static Files
+// 3. Agar Production ya Staging hai aur aap React build bhi sath hi serve kar rahe hain:
 if (env.nodeEnv === "production" || process.env.NODE_ENV === "production") {
-  // Client folder ke build directory ka path
-  // (Agar client folder root pe hai toh '../../client/dist' ya '../client/dist' check kar lein)
   const distPath = path.resolve(__dirname, "../client/dist");
 
-  // Static assets (JS, CSS, Images) serve karein
+  // Static assets serve karein
   app.use(express.static(distPath));
 
-  // SPA Catch-All Route: Baki sabhi non-API requests par index.html return karein
-  app.get("*", (_request, response) => {
+  // React ke routes ke liye catch-all (Lekin dhyan rahe yeh API routes ke baad hona chahiye)
+  app.get("*", (request, response, next) => {
+    // Agar request /api se shuru hoti hai aur match nahi hui, toh use 404 API error bhejo
+    if (request.path.startsWith("/api")) {
+      return next(); // Yeh neeche wale notFoundMiddleware par chala jayega
+    }
     response.sendFile(path.resolve(distPath, "index.html"));
   });
-} else {
-  // Development Mode Fallback
-  app.use(notFoundMiddleware);
-  app.use(errorMiddleware);
 }
 
-// Production mein API ke 404 aur Error handling ke liye (jab route match na ho):
-if (env.nodeEnv === "production" || process.env.NODE_ENV === "production") {
-  app.use(notFoundMiddleware);
-  app.use(errorMiddleware);
-}
+// 4. Global 404 aur Error Handlers (Hamesha sabse last mein honge)
+app.use(notFoundMiddleware);
+app.use(errorMiddleware);
 
 export default app;
