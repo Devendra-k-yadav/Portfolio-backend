@@ -113,7 +113,7 @@ const portfolioData = {
 
     {
       role: "Associate Web Developer",
-      company: "Daphnis Software Services Pvt Ltd",
+      company: "SM web solutions Pvt. Ltd.",
       technologies: [
         "React.js",
         "Node.js",
