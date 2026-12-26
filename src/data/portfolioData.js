@@ -12,38 +12,46 @@ const portfolioData = {
   },
 
   skills: {
-    frontend: [
+    "Frontend Development": [
       "React.js",
       "JavaScript",
+      "Redux Toolkit",
       "HTML5",
       "CSS3",
       "Tailwind CSS",
-      "Bootstrap",
-      "Redux Toolkit",
-      "React Router",
     ],
-
-    backend: [
+    "Backend Development": [
       "Node.js",
       "Express.js",
       "REST APIs",
-      "JWT Authentication",
-      "RBAC",
+      "JWT",
+      "Authentication",
+      "Authorization",
     ],
-
-    database: [
+    "Database & Caching": [
       "MongoDB",
+      "PostgreSQL",
       "Mongoose",
+      "Redis",
     ],
-
-    tools: [
+    "AI Engineering & Integration": [
+      "Gemini API",
+      "LLM API Integration",
+      "Prompt Engineering",
+      "Streaming Responses",
+      "AI Chatbots",
+    ],
+    "DevOps & Deployment": [
       "Git",
       "GitHub",
-      "Postman",
-      "VS Code",
-      "Jira",
       "Docker",
-      "Redis",
+      "AWS S3",
+      "Vercel",
+    ],
+    "Testing & Engineering": [
+      "Postman",
+      "API Testing",
+      "Debugging",
     ],
   },
 
@@ -55,7 +63,7 @@ const portfolioData = {
       technologies: [
         "React.js",
         "Node.js",
-        "Express.js",
+        "Express.js", 
         "MongoDB",
         "REST API",
       ],
